@@ -1,7 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import {
-  IonButton, IonButtons, IonCard, IonCardContent, IonCardHeader, IonCardSubtitle, IonCardTitle, IonChip, IonContent,
+  IonButton, IonButtons, IonCard, IonCardContent, IonCardSubtitle, IonCardTitle, IonChip, IonContent,
   IonFab, IonFabButton, IonHeader, IonIcon, IonLabel, IonRefresher, IonRefresherContent, IonSearchbar, IonSegment,
   IonSegmentButton, IonSpinner, IonTitle, IonToolbar, RefresherCustomEvent, SegmentCustomEvent,
 } from '@ionic/angular';
@@ -18,7 +18,7 @@ import { UiService } from '../../core/ui.service';
   styleUrls: ['home.page.scss'],
   imports: [
     RouterLink, IonHeader, IonToolbar, IonTitle, IonButtons, IonButton, IonIcon, IonContent, IonRefresher,
-    IonRefresherContent, IonSegment, IonSegmentButton, IonLabel, IonSearchbar, IonCard, IonCardHeader,
+    IonRefresherContent, IonSegment, IonSegmentButton, IonLabel, IonSearchbar, IonCard,
     IonCardTitle, IonCardSubtitle, IonCardContent, IonChip, IonFab, IonFabButton, IonSpinner,
   ],
 })
