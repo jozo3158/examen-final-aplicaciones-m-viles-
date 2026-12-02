@@ -1,0 +1,13 @@
+{
+  "name": "inspectaapp-backend",
+  "version": "1.0.0",
+  "description": "API REST de InspectaApp (Node.js + Express + SQLite)",
+  "main": "src/server.js",
+  "scripts": { "start": "node src/server.js", "test": "node test/api.test.js" },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.11.1",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
