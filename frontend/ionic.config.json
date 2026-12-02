@@ -1,0 +1,8 @@
+{
+  "name": "inspectaapp",
+  "app_id": "com.jozsef.inspectaapp",
+  "type": "angular-standalone",
+  "integrations": {
+    "capacitor": {}
+  }
+}
