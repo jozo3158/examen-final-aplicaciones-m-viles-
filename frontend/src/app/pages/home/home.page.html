@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      <div class="titulo">
+        <span class="nombre">{{ sesion.usuario()?.nombre ?? 'Inspector' }}</span>
+        <span class="carne">Carné ****{{ sesion.carne() }}</span>
+      </div>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/perfil" aria-label="Perfil"><ion-icon slot="icon-only" name="person-circle-outline"></ion-icon></ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-segment [value]="filtro()" (ionChange)="cambiarFiltro($event)">
+      <ion-segment-button value="todas"><ion-label>Todas</ion-label></ion-segment-button>
+      <ion-segment-button value="Conforme"><ion-label>Conformes</ion-label></ion-segment-button>
+      <ion-segment-button value="No conforme"><ion-label>No conformes</ion-label></ion-segment-button>
+    </ion-segment>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar placeholder="Buscar por sitio o código" (ionInput)="buscar($event)" [debounce]="200"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  @if (cargando() && inspecciones().length === 0) {
+    <div class="centro"><ion-spinner name="crescent"></ion-spinner><p>Cargando inspecciones...</p></div>
+  } @else if (visibles().length === 0) {
+    <div class="centro vacio">
+      <ion-icon name="clipboard-outline"></ion-icon>
+      <h3>No hay inspecciones</h3>
+      <p>Toca el botón + para registrar la primera.</p>
+    </div>
+  } @else {
+    @for (i of visibles(); track i.id) {
+      <ion-card button (click)="abrir(i)">
+        <div class="fila">
+          @if (i.fotos.length) {
+            <img class="mini" [src]="i.fotos[0].url" alt="Evidencia de {{ i.sitio }}" />
+          } @else {
+            <div class="mini sin-foto"><ion-icon name="image-outline"></ion-icon></div>
+          }
+          <div class="info">
+            <ion-card-subtitle>{{ i.codigo }}</ion-card-subtitle>
+            <ion-card-title>{{ i.sitio }}</ion-card-title>
+            <ion-card-content>
+              <div>{{ i.tipo }} · {{ i.fecha }}</div>
+              <ion-chip [color]="i.estado === 'Conforme' ? 'success' : 'danger'">{{ i.estado }}</ion-chip>
+              @if (i.severidad) { <ion-chip color="warning">{{ i.severidad }}</ion-chip> }
+            </ion-card-content>
+          </div>
+        </div>
+      </ion-card>
+    }
+  }
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button routerLink="/inspeccion/nueva" aria-label="Nueva inspección"><ion-icon name="add"></ion-icon></ion-fab-button>
+  </ion-fab>
+</ion-content>

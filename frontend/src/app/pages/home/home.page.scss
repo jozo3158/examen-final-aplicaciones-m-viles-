@@ -1,0 +1,9 @@
+.titulo { display: flex; flex-direction: column; line-height: 1.15; }
+.nombre { font-size: 15px; font-weight: 600; }
+.carne { font-size: 12px; opacity: .9; font-weight: 400; }
+.centro { text-align: center; padding: 48px 24px; color: var(--ion-color-medium); }
+.vacio ion-icon { font-size: 64px; }
+.fila { display: flex; align-items: stretch; }
+.mini { width: 96px; min-height: 96px; object-fit: cover; flex-shrink: 0; }
+.sin-foto { display: flex; align-items: center; justify-content: center; background: #e6eeed; font-size: 32px; color: var(--ion-color-medium); }
+.info { flex: 1; min-width: 0; ion-card-content { padding: 4px 12px 8px; } ion-card-title { font-size: 17px; padding: 0 12px; } ion-card-subtitle { padding: 8px 12px 0; } }
