@@ -11,7 +11,7 @@
     </ion-buttons>
   </ion-toolbar>
   <ion-toolbar>
-    <ion-segment [value]="filtro()" (ionChange)="cambiarFiltro($event)">
+    <ion-segment [scrollable]="false" [value]="filtro()" (ionChange)="cambiarFiltro($event)">
       <ion-segment-button value="todas"><ion-label>Todas</ion-label></ion-segment-button>
       <ion-segment-button value="Conforme"><ion-label>Conformes</ion-label></ion-segment-button>
       <ion-segment-button value="No conforme"><ion-label>No conformes</ion-label></ion-segment-button>
