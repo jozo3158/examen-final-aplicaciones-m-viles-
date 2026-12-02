@@ -1,0 +1,33 @@
+<ion-content class="ion-padding">
+  <div class="contenedor">
+    <div class="logo">🛡️</div>
+    <h1>InspectaApp</h1>
+    <p class="sub">Inspecciones con evidencia fotográfica</p>
+
+    <form #f="ngForm" (ngSubmit)="f.valid && ingresar()" novalidate>
+      <ion-item>
+        <ion-input label="Correo" labelPlacement="floating" type="email" name="email"
+          [(ngModel)]="email" #correo="ngModel" required email autocomplete="email"></ion-input>
+      </ion-item>
+      @if (correo.invalid && (correo.touched || correo.dirty)) {
+        <ion-note color="danger" class="error">
+          @if (correo.errors?.['required']) { El correo es obligatorio }
+          @else { Escribe un correo válido }
+        </ion-note>
+      }
+
+      <ion-item>
+        <ion-input label="Contraseña" labelPlacement="floating" type="password" name="password"
+          [(ngModel)]="password" #clave="ngModel" required minlength="6" [clearOnEdit]="false"></ion-input>
+      </ion-item>
+      @if (clave.invalid && (clave.touched || clave.dirty)) {
+        <ion-note color="danger" class="error">
+          @if (clave.errors?.['required']) { La contraseña es obligatoria }
+          @else { Mínimo 6 caracteres }
+        </ion-note>
+      }
+
+      <ion-button expand="block" type="submit" class="ion-margin-top" [disabled]="f.invalid">Ingresar</ion-button>
+    </form>
+  </div>
+</ion-content>

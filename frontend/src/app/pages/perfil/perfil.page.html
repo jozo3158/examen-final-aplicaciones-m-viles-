@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-back-button defaultHref="/home"></ion-back-button></ion-buttons>
+    <ion-title>Mi perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form #f="ngForm" (ngSubmit)="f.valid && guardar()" novalidate>
+    <ion-item>
+      <ion-input label="Correo" labelPlacement="stacked" [value]="email" [readonly]="true"></ion-input>
+    </ion-item>
+
+    <ion-item>
+      <ion-input label="Nombre completo" labelPlacement="floating" name="nombre"
+        [(ngModel)]="perfil.nombre" #nombre="ngModel" required minlength="3"></ion-input>
+    </ion-item>
+    @if (nombre.invalid && (nombre.touched || nombre.dirty)) {
+      <ion-note color="danger" class="error">
+        @if (nombre.errors?.['required']) { El nombre es obligatorio } @else { Mínimo 3 caracteres }
+      </ion-note>
+    }
+
+    <ion-item>
+      <ion-input label="Teléfono" labelPlacement="floating" type="tel" name="telefono"
+        [(ngModel)]="perfil.telefono" #telefono="ngModel" pattern="^[0-9+\-\s]{8,15}$"></ion-input>
+    </ion-item>
+    @if (telefono.invalid && (telefono.touched || telefono.dirty)) {
+      <ion-note color="danger" class="error">Teléfono inválido (8 a 15 dígitos)</ion-note>
+    }
+
+    <ion-item>
+      <ion-input label="Cargo" labelPlacement="floating" name="cargo"
+        [(ngModel)]="perfil.cargo" #cargo="ngModel" required></ion-input>
+    </ion-item>
+    @if (cargo.invalid && (cargo.touched || cargo.dirty)) {
+      <ion-note color="danger" class="error">El cargo es obligatorio</ion-note>
+    }
+
+    <ion-item>
+      <ion-input label="Zona asignada" labelPlacement="floating" name="zona"
+        [(ngModel)]="perfil.zona" #zona="ngModel" required></ion-input>
+    </ion-item>
+    @if (zona.invalid && (zona.touched || zona.dirty)) {
+      <ion-note color="danger" class="error">La zona es obligatoria</ion-note>
+    }
+
+    <ion-button expand="block" type="submit" class="ion-margin-top" [disabled]="f.invalid">Guardar cambios</ion-button>
+  </form>
+
+  <ion-button expand="block" fill="outline" color="danger" class="ion-margin-top" (click)="cerrarSesion()">
+    Cerrar sesión
+  </ion-button>
+</ion-content>
