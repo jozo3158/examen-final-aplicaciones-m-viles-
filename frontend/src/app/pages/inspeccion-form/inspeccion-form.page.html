@@ -1,0 +1,94 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start"><ion-back-button defaultHref="/home"></ion-back-button></ion-buttons>
+    <ion-title>Nueva inspección</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="guardar()" novalidate>
+
+    <ion-item>
+      <ion-input label="Nombre del sitio o equipo" labelPlacement="floating" formControlName="sitio" maxlength="80"></ion-input>
+    </ion-item>
+    @if (error('sitio'); as m) { <ion-note color="danger" class="error">{{ m }}</ion-note> }
+
+    <ion-item>
+      <ion-select label="Tipo de inspección" labelPlacement="floating" formControlName="tipoId" interface="action-sheet" placeholder="Selecciona">
+        @for (t of tipos(); track t.id) { <ion-select-option [value]="t.id">{{ t.nombre }}</ion-select-option> }
+      </ion-select>
+    </ion-item>
+    @if (error('tipoId'); as m) { <ion-note color="danger" class="error">{{ m }}</ion-note> }
+
+    <ion-item>
+      <ion-label>Fecha de inspección</ion-label>
+      <ion-datetime-button datetime="fecha-insp"></ion-datetime-button>
+    </ion-item>
+    <ion-modal [keepContentsMounted]="true">
+      <ng-template>
+        <ion-datetime id="fecha-insp" presentation="date" formControlName="fecha" [max]="hoy" [showDefaultButtons]="true" doneText="Listo" cancelText="Cancelar"></ion-datetime>
+      </ng-template>
+    </ion-modal>
+    @if (error('fecha'); as m) { <ion-note color="danger" class="error">{{ m }}</ion-note> }
+
+    <div class="grupo">
+      <ion-label>Estado</ion-label>
+      <ion-radio-group formControlName="estado">
+        <ion-item><ion-radio value="Conforme">Conforme</ion-radio></ion-item>
+        <ion-item><ion-radio value="No conforme">No conforme</ion-radio></ion-item>
+      </ion-radio-group>
+    </div>
+    @if (error('estado'); as m) { <ion-note color="danger" class="error">{{ m }}</ion-note> }
+
+    @if (esNoConforme) {
+      <ion-item>
+        <ion-select label="Severidad" labelPlacement="floating" formControlName="severidad" interface="action-sheet" placeholder="Selecciona">
+          @for (s of severidades; track s) { <ion-select-option [value]="s">{{ s }}</ion-select-option> }
+        </ion-select>
+      </ion-item>
+      @if (error('severidad'); as m) { <ion-note color="danger" class="error">{{ m }}</ion-note> }
+    }
+
+    <ion-item>
+      <ion-textarea label="Observaciones" labelPlacement="floating" formControlName="observaciones" [autoGrow]="true" rows="3"
+        [placeholder]="esNoConforme ? 'Obligatorio (mínimo 20 caracteres)' : 'Opcional'"></ion-textarea>
+    </ion-item>
+    @if (error('observaciones'); as m) { <ion-note color="danger" class="error">{{ m }}</ion-note> }
+
+    <ion-item>
+      <ion-toggle formControlName="requiereSeguimiento">Requiere seguimiento</ion-toggle>
+    </ion-item>
+    @if (form.controls.requiereSeguimiento.value) {
+      <ion-item>
+        <ion-label>Fecha de seguimiento</ion-label>
+        <ion-datetime-button datetime="fecha-seg"></ion-datetime-button>
+      </ion-item>
+      <ion-modal [keepContentsMounted]="true">
+        <ng-template>
+          <ion-datetime id="fecha-seg" presentation="date" formControlName="fechaSeguimiento" [min]="form.controls.fecha.value" [showDefaultButtons]="true" doneText="Listo" cancelText="Cancelar"></ion-datetime>
+        </ng-template>
+      </ion-modal>
+      @if (errorSeguimiento; as m) { <ion-note color="danger" class="error">{{ m }}</ion-note> }
+    }
+
+    <div class="grupo">
+      <ion-label>Evidencia fotográfica ({{ fotos.length }}/3)</ion-label>
+      <div class="fotos">
+        @for (f of fotos; track $index) {
+          <div class="foto">
+            <img [src]="fotoSrc(f)" alt="Foto {{ $index + 1 }}" />
+            <button type="button" class="quitar" (click)="eliminar($index)" aria-label="Eliminar foto"><ion-icon name="close-circle"></ion-icon></button>
+            <button type="button" class="retomar" (click)="retomar($index)" aria-label="Volver a tomar"><ion-icon name="refresh"></ion-icon></button>
+          </div>
+        }
+      </div>
+      <ion-button fill="outline" expand="block" (click)="agregarFoto()" [disabled]="fotos.length >= 3">
+        <ion-icon slot="start" name="camera"></ion-icon> Tomar fotografía
+      </ion-button>
+    </div>
+    @if (error('fotos'); as m) { <ion-note color="danger" class="error">{{ m }}</ion-note> }
+    @if (errorCritica; as m) { <ion-note color="danger" class="error">{{ m }}</ion-note> }
+
+    <ion-button expand="block" type="submit" class="ion-margin-top" [disabled]="form.invalid || guardando">Guardar inspección</ion-button>
+  </form>
+</ion-content>

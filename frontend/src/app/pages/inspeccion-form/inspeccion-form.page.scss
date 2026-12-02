@@ -1,0 +1,6 @@
+.grupo { margin: 16px 0 4px; padding: 0 4px; > ion-label { display: block; font-weight: 600; margin: 4px 12px; } }
+.fotos { display: flex; gap: 8px; margin: 8px 12px; flex-wrap: wrap; }
+.foto { position: relative; width: 96px; height: 96px; img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; } }
+.foto button { position: absolute; background: #fff; border: 0; border-radius: 50%; width: 28px; height: 28px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 22px; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.quitar { top: -8px; right: -8px; color: var(--ion-color-danger); }
+.retomar { bottom: -8px; right: -8px; color: var(--ion-color-primary); }
